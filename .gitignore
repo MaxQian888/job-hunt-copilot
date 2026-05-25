@@ -1,0 +1,37 @@
+# ── 个人数据 / 运行时产物（含 PII，绝不入库）──────────────────────
+# 投递追踪数据：会记录真实公司、岗位、进度
+skills/job-hunt-copilot/resources/applications.json
+
+# ── 生成的交付物（源在 .md / .tex，产物不入库）───────────────────
+*.docx
+*.pdf
+
+# LaTeX 编译中间文件
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.toc
+
+# ── Python ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# ── 临时文件 ─────────────────────────────────────────────────────
+_tmp*
+*.tmp
+tmp/
+
+# ── 编辑器 / 操作系统 ────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

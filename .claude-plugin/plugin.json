@@ -1,0 +1,23 @@
+{
+  "name": "job-hunt-copilot",
+  "displayName": "Job Hunt Copilot",
+  "version": "1.0.0",
+  "description": "求职全程助手：JD 匹配分析、多方向简历定制、求职信、面试讲稿、模拟面试、投递追踪，以及分析本地代码仓库自动生成高密度简历项目介绍。支持 .docx 与 XeLaTeX 单页 PDF 交付。",
+  "author": {
+    "name": "Max Qian",
+    "url": "https://github.com/MaxQian888"
+  },
+  "homepage": "https://github.com/MaxQian888/job-hunt-copilot",
+  "repository": "https://github.com/MaxQian888/job-hunt-copilot",
+  "license": "MIT",
+  "keywords": [
+    "job-search",
+    "resume",
+    "cover-letter",
+    "interview",
+    "ats",
+    "career",
+    "求职",
+    "简历"
+  ]
+}

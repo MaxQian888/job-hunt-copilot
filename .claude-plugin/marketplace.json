@@ -1,0 +1,17 @@
+{
+  "name": "job-hunt-copilot",
+  "owner": {
+    "name": "Max Qian"
+  },
+  "description": "Job Hunt Copilot —— 求职全程助手 Claude Code 插件。",
+  "plugins": [
+    {
+      "name": "job-hunt-copilot",
+      "source": "./",
+      "description": "求职全程助手：JD 匹配、多方向简历、求职信、面试讲稿、模拟面试、投递追踪、本地仓库分析生成简历项目介绍。",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["job-search", "resume", "interview", "ats", "career"]
+    }
+  ]
+}

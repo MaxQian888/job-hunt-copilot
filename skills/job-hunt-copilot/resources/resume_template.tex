@@ -1,0 +1,170 @@
+% ============================================================
+%  Resume Template — Job Hunt Copilot
+%  用法：复制本文件 → 填 % FILL 区块 → 用 scripts/build_pdf.py 编译
+%      python scripts/build_pdf.py --in resume_filled.tex --out resume.pdf
+%  Compile with XeLaTeX:  xelatex / latexmk -xelatex
+%  Dependencies:  ctex, geometry, xcolor, titlesec, enumitem,
+%                 fontawesome5, hyperref, fontspec
+%  Fonts:         DengXian + Segoe UI (Windows); auto-fallback to
+%                 思源黑体 / Carlito on Linux/macOS（无需手动改）。
+%  保留 preamble 与 \entry / \repo 宏不动，只填下面的 % FILL 区块。
+% ============================================================
+
+\documentclass[10pt,a4paper]{ctexart}
+
+% -------- Page geometry --------
+\usepackage[a4paper,left=1.0cm,right=1.0cm,top=0.9cm,bottom=0.9cm]{geometry}
+
+% -------- Line spacing --------
+\linespread{0.98}
+
+% -------- Line-break tolerance (avoid orphan widow lines) --------
+\tolerance=2000
+\emergencystretch=3em
+\hyphenpenalty=400
+\exhyphenpenalty=400
+\hbadness=10000
+
+% -------- xeCJK micro-tuning --------
+\xeCJKsetup{CJKecglue={\hspace{0.15em plus 0.08em minus 0.05em}}}
+
+% -------- Fonts (XeLaTeX + fontspec, cross-platform fallback) --------
+% Latin 主字体：Segoe UI (Windows) → Carlito (TeX 自带) → 默认。
+\IfFontExistsTF{Segoe UI}{\setmainfont{Segoe UI}}{%
+  \IfFontExistsTF{Carlito}{\setmainfont{Carlito}}{}}
+% 中文主字体：等线 (Windows) → 思源黑体各命名 (Linux/macOS) → 默认。
+\IfFontExistsTF{DengXian}{\setCJKmainfont{DengXian}[BoldFont=DengXian Bold, ItalicFont=DengXian]}{%
+\IfFontExistsTF{Noto Sans SC}{\setCJKmainfont{Noto Sans SC}}{%
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKmainfont{Noto Sans CJK SC}}{%
+\IfFontExistsTF{Source Han Sans SC}{\setCJKmainfont{Source Han Sans SC}}{}}}}
+
+% -------- Colors --------
+\usepackage[svgnames,table]{xcolor}
+\definecolor{primary}{HTML}{1E293B}   % slate-800
+\definecolor{accent}{HTML}{3B5BA6}    % muted indigo-blue
+\definecolor{muted}{HTML}{64748B}     % slate-500
+\definecolor{rule}{HTML}{E2E8F0}      % slate-200
+
+% -------- Hyperlinks & icons --------
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+
+% -------- Lists --------
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1.0em,
+  topsep=0pt,
+  itemsep=0pt,
+  parsep=0pt,
+  partopsep=0pt,
+  label=\textcolor{accent}{\footnotesize\textbullet}
+}
+
+% -------- Spacing --------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% -------- Section headers --------
+\usepackage{titlesec}
+\titleformat{\section}
+  {\large\bfseries\color{accent}}{}{0em}{}
+  [\vspace{-6pt}{\color{rule}\rule{\linewidth}{0.4pt}}]
+\titlespacing*{\section}{0pt}{4pt}{0pt}
+
+% -------- Custom: project / role header --------
+% Usage:  \entry{Title}{Role}{Tech/Meta}{Right-aligned date}
+\newcommand{\entry}[4]{%
+  \par\vspace{1pt}%
+  \noindent
+  \textbf{\color{primary}#1}\hfill{\footnotesize\color{muted}#4}\par
+  \noindent{\small\color{muted}\textit{#2}\,\,·\,\,#3}\par
+  \vspace{0pt}%
+}
+
+% Usage:  \repo{label}{url}
+\newcommand{\repo}[2]{%
+  \par\vspace{0pt}\noindent{\small\color{muted}\faGithub\,\,仓库：\href{#2}{#1}}\par
+}
+
+\begin{document}
+\pagestyle{empty}
+
+% ============================================================
+%  FILL 1 — Header（姓名 / 一句话定位 / 联系方式）
+%  改掉占位文字即可。无 GitHub 可删掉最后一段。
+% ============================================================
+\begin{center}
+  {\fontsize{20pt}{24pt}\selectfont\bfseries\color{primary}你的姓名}\quad{\normalsize\color{muted}专业 · 学校或公司}\\[3pt]
+  {\small\color{accent}求职方向一句话 · 最有代表性的一个亮点}\\[3pt]
+  \small
+  \faEnvelope\,\,\href{mailto:you@example.com}{you@example.com}
+  \enspace\textcolor{muted}{\textperiodcentered}\enspace
+  \faPhone\,\,+86 100-0000-0000
+  \enspace\textcolor{muted}{\textperiodcentered}\enspace
+  \faMapMarker\,\,城市
+  \enspace\textcolor{muted}{\textperiodcentered}\enspace
+  \faGithub\,\,\href{https://github.com/yourname}{yourname}
+\end{center}
+
+% ============================================================
+%  FILL 2 — Skills（专业技能）
+%  第一行主线技术栈，下面按类别分条，类别名加粗 +（掌握/熟悉/了解）。
+% ============================================================
+\section{专业技能}
+
+\noindent\textbf{主线技术栈}：技术1、技术2、技术3、技术4
+
+\vspace{3pt}
+
+\begin{itemize}
+  \item \textbf{类别 A}（掌握）：具体能力、具体能力、具体能力。
+  \item \textbf{类别 B}（熟悉）：具体能力、具体能力、具体能力。
+  \item \textbf{工程协作}：分支策略、约定式提交、CI/CD、架构决策记录（ADR）；英语 CET-6。
+\end{itemize}
+
+% ============================================================
+%  FILL 3 — Projects（项目经历）
+%  每个项目一组：\entry + itemize + \repo。格式见 references/project_intro_format.md。
+%  bullet 写法：动词开头 + 技术机制 + 量化结果；数字不许编。
+% ============================================================
+\section{项目经历}
+
+\entry{项目名 · 一句话定位}
+      {你的角色}
+      {技术栈1 · 技术栈2 · 技术栈3}
+      {2024/01 — 至今}
+
+\begin{itemize}
+  \item 动词开头描述你做的事，讲清技术机制，给出量化结果（如 $<$ 2\,s、$>$ 95\,\%）。
+  \item 第二条 bullet。
+  \item 第三条 bullet。
+\end{itemize}
+\repo{github.com/owner/repo}{https://github.com/owner/repo}
+
+% ============================================================
+%  FILL 4 — Work Experience（工作经验，可选，没有就删整段含 \section）
+% ============================================================
+\section{工作经验}
+
+\entry{公司 · 部门 / 职位}
+      {你的角色}
+      {城市或远程}
+      {2025/01 — 至今}
+
+\begin{itemize}
+  \item 工作内容与产出。
+  \item 工作内容与产出。
+\end{itemize}
+
+% ============================================================
+%  FILL 5 — Education（教育经历）
+% ============================================================
+\section{教育经历}
+
+\entry{学校 · 专业（学历）}
+      {核心课程：课程1、课程2、课程3；证书}
+      {城市}
+      {2024/09 — 2028/06（预计）}
+
+\end{document}
